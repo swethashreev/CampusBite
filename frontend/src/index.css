@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-cream: #FDF7F0;
+  --color-cream-dark: #F5E9DA;
+  --color-espresso: #2A1810;
+  --color-espresso-light: #4A2E20;
+  --color-cocoa: #6B4C3B;
+  --color-ember: #E8601C;
+  --color-ember-dark: #C84B0E;
+  --color-ember-soft: #FDE9DC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FDF7F0;
+    color: #2A1810;
+    color-scheme: light;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  input, select, textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  button, [role="button"], nav a {
+    touch-action: manipulation;
+  }
+
+  @media (pointer: coarse) {
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), nav a) {
+      min-block-size: 44px;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid #E8601C;
+    outline-offset: 2px;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Native <dialog> scroll containment & backdrop styling per modern-web-guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-inline-size: min(94dvw, 640px);
+  max-block-size: 90dvh;
+  border: 1px solid #EEDFCC;
+  border-radius: 1.25rem;
+  background: #FFFBF6;
+  color: #2A1810;
+  padding: 0;
+  box-shadow: 0 25px 50px -12px rgba(42, 24, 16, 0.28);
+}
+
+dialog.dialog-wide:modal {
+  max-inline-size: min(94dvw, 820px);
+}
+
+dialog::backdrop {
+  background: rgba(42, 24, 16, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.line-clamp-2-modern {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: clip;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-bill,
+  .printable-bill * {
+    visibility: visible;
+  }
+  .printable-bill {
+    position: fixed;
+    inset: 0;
+    background: white;
+    padding: 24px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
