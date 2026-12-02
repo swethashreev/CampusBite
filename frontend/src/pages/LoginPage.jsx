@@ -11,17 +11,10 @@ import {
   ShieldCheck,
   Sparkles,
   KeyRound,
-  Server,
-  CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import {
-  apiRequest,
-  getApiBaseUrl,
-  isNativeCapacitor,
-  setApiBaseUrl,
-} from '../api/client';
+import { apiRequest } from '../api/client';
 import Modal from '../components/Modal';
 
 export default function LoginPage() {
@@ -45,11 +38,6 @@ export default function LoginPage() {
   const [confirmPass, setConfirmPass] = useState('');
   const [forgotError, setForgotError] = useState('');
   const [forgotBusy, setForgotBusy] = useState(false);
-
-  // Mobile / Capacitor Server URL Settings
-  const [serverOpen, setServerOpen] = useState(false);
-  const [serverUrl, setServerUrl] = useState(() => getApiBaseUrl() || 'http://10.0.2.2:8000');
-  const [serverStatus, setServerStatus] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -321,25 +309,6 @@ export default function LoginPage() {
                   </div>
                 </button>
               </div>
-
-              {isNativeCapacitor() && (
-                <div className="mt-4 pt-3 border-t border-[#EEDFCC] flex items-center justify-between text-xs">
-                  <span className="text-[#6B4C3B] truncate pr-2">
-                    Server: <span className="font-mono">{getApiBaseUrl()}</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setServerStatus('');
-                      setServerOpen(true);
-                    }}
-                    className="inline-flex items-center gap-1 font-bold text-[#E8601C] shrink-0"
-                  >
-                    <Server className="w-3.5 h-3.5" />
-                    Configure
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         </div>
@@ -466,72 +435,6 @@ export default function LoginPage() {
             </div>
           </form>
         )}
-      </Modal>
-
-      {/* Mobile Server URL Configuration Modal */}
-      <Modal
-        open={serverOpen}
-        onClose={() => setServerOpen(false)}
-        title="Backend Server Connection"
-        subtitle="Set the CampusBite API URL for Android Emulator or Wi-Fi phone"
-      >
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setApiBaseUrl(serverUrl);
-            setServerStatus('Testing connection...');
-            try {
-              await apiRequest('/api/health');
-              setServerStatus('Connected! CampusBite API is reachable.');
-              showToast('Backend server connected!');
-            } catch (err) {
-              setServerStatus(`Error: ${err.message}`);
-            }
-          }}
-          className="space-y-4"
-        >
-          <div>
-            <label htmlFor="srv-url" className="block text-xs font-semibold text-[#2A1810] mb-1">
-              Server URL
-            </label>
-            <input
-              id="srv-url"
-              type="url"
-              required
-              value={serverUrl}
-              onChange={(e) => setServerUrl(e.target.value)}
-              placeholder="http://10.0.2.2:8000 or http://192.168.1.10:8000"
-              className="w-full min-h-[44px] rounded-xl border border-[#DFC9B2] bg-white px-3.5 text-sm font-mono"
-            />
-            <p className="text-[11px] text-[#6B4C3B] mt-1.5">
-              Use <code>http://10.0.2.2:8000</code> for Android Emulator, or your PC&apos;s Wi-Fi IP
-              (e.g. <code>http://192.168.x.x:8000</code>) for a physical phone.
-            </p>
-          </div>
-
-          {serverStatus && (
-            <div className="rounded-xl bg-[#FDF7F0] border border-[#EEDFCC] p-3 text-xs font-medium flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#E8601C] shrink-0" />
-              <span>{serverStatus}</span>
-            </div>
-          )}
-
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setServerOpen(false)}
-              className="px-4 py-2.5 rounded-xl border border-[#DFC9B2] text-sm font-semibold"
-            >
-              Close
-            </button>
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#E8601C] text-white text-sm font-bold"
-            >
-              Save & Test
-            </button>
-          </div>
-        </form>
       </Modal>
     </div>
   );

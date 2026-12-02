@@ -1,10 +1,6 @@
-# CampusBite – College Canteen Pre-Order System (Web & Mobile Apps)
+# CampusBite – College Canteen Pre-Order System
 
-A full-stack college canteen pre-ordering system with:
-- **Backend API & Database:** FastAPI + SQLAlchemy (`backend/`) with SQLite out-of-the-box and MySQL DDL (`backend/schema_mysql.sql`).
-- **Web App + PWA:** React + Tailwind CSS (`frontend/`), served directly by FastAPI on `http://127.0.0.1:8000`.
-- **Native Flutter Mobile App:** Dart/Flutter (`mobile_app/`) implementing Student & Admin dashboards, Cart & Checkout, Razorpay Test Mode, Digital Bills, Inventory, and Student Management.
-- **Capacitor Android Wrapper:** Optional web-wrapped Android project in `frontend/android/`.
+A full-stack college canteen pre-ordering **web application** built with **React + Tailwind CSS** (`frontend/`) and **FastAPI + SQLAlchemy** (`backend/`).
 
 ## Demo Credentials
 
@@ -13,26 +9,32 @@ A full-stack college canteen pre-ordering system with:
 | **Student** | `22CS101` (or `22CS102`, `23EC205`, `21ME044`) | `Student@123` |
 | **Admin** | `ADMIN001` | `Admin@123` |
 
-## 1. Start the Backend Server
+## Running the Web App
 
-Double-click **`Launch_CampusBite.bat`** in the project root, or run:
+### Option 1: One-Click Launcher
+Double-click **`Launch_CampusBite.bat`** in the project root to start the backend + web server and open `http://127.0.0.1:8000` automatically.
 
+### Option 2: Manual Commands
+
+**Production-Served Web App (Single Server on `http://127.0.0.1:8000`):**
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-## 2. Run / Install the Native Flutter Mobile App (`mobile_app/`)
+**Development Mode (Hot Reload on `http://localhost:5173`):**
+1. Backend (`http://127.0.0.1:8000`):
+   ```powershell
+   cd backend
+   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+   ```
+2. Frontend (`http://localhost:5173`):
+   ```powershell
+   cd frontend
+   npm run dev
+   ```
 
-- Pre-built Flutter APK: **`CampusBite_Flutter.apk`** (and `mobile_app/build/app/outputs/flutter-apk/app-debug.apk`).
-- **Server Connection:**
-  - **Android Emulator:** Connects to `http://10.0.2.2:8000` automatically.
-  - **Physical Phone on Wi-Fi:** Tap **Configure** at the bottom of the Login screen and set your PC's Wi-Fi IP (e.g., `http://192.168.0.105:8000`).
-
-To run or rebuild the Flutter app:
-```powershell
-cd mobile_app
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-26.0.2"
-flutter test
-flutter build apk --debug
-```
+### Using MySQL (Optional)
+1. Run `backend/schema_mysql.sql` on your MySQL server.
+2. Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL=mysql+pymysql://user:password@localhost:3306/campusbite`.
+3. Optionally configure `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` for Razorpay Test Mode API orders (built-in test checkout simulator runs automatically if omitted).

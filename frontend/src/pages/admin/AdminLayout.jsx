@@ -13,7 +13,6 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { apiRequest } from '../../api/client';
 import AdminAnalyticsBar from './AdminAnalyticsBar';
-import InstallAppBanner from '../../components/InstallAppBanner';
 
 export default function AdminLayout() {
   const { user, logout } = useAuth();
@@ -74,10 +73,6 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-dvh flex flex-col lg:flex-row bg-[#FDF7F0]">
-      <div className="lg:hidden">
-        <InstallAppBanner />
-      </div>
-
       {/* Mobile Header */}
       <header className="lg:hidden sticky top-0 z-30 bg-[#2A1810] text-white px-4 h-16 flex items-center justify-between border-b border-[#4A2E20] safe-top">
         <div className="flex items-center gap-2.5">

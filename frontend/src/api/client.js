@@ -1,48 +1,4 @@
 const TOKEN_KEY = 'campusbite_token';
-const SERVER_URL_KEY = 'campusbite_server_url';
-const DEFAULT_CAPACITOR_API_URL = 'http://10.0.2.2:8000';
-
-export function isNativeCapacitor() {
-  return Boolean(
-    typeof window !== 'undefined' &&
-      window.Capacitor &&
-      typeof window.Capacitor.isNativePlatform === 'function' &&
-      window.Capacitor.isNativePlatform()
-  );
-}
-
-export function getApiBaseUrl() {
-  const custom = localStorage.getItem(SERVER_URL_KEY);
-  if (custom && custom.trim()) {
-    return custom.trim().replace(/\/+$/, '');
-  }
-  if (isNativeCapacitor()) {
-    return DEFAULT_CAPACITOR_API_URL;
-  }
-  return '';
-}
-
-export function setApiBaseUrl(url) {
-  if (!url || !url.trim()) {
-    localStorage.removeItem(SERVER_URL_KEY);
-    return;
-  }
-  localStorage.setItem(SERVER_URL_KEY, url.trim().replace(/\/+$/, ''));
-}
-
-export function resolveApiUrl(path) {
-  if (!path) return '';
-  if (/^https?:\/\//i.test(path)) return path;
-  const base = getApiBaseUrl();
-  const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${base}${normalized}`;
-}
-
-export function resolveAssetUrl(path) {
-  if (!path) return '';
-  if (/^(https?:|blob:|data:)/i.test(path)) return path;
-  return resolveApiUrl(path);
-}
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -69,19 +25,10 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  let response;
-  try {
-    response = await fetch(resolveApiUrl(path), {
-      ...options,
-      headers,
-    });
-  } catch {
-    throw new Error(
-      isNativeCapacitor()
-        ? `Cannot reach CampusBite server (${getApiBaseUrl()}). Check Server Settings or ensure backend is running.`
-        : 'Unable to reach CampusBite server. Please check your connection.'
-    );
-  }
+  const response = await fetch(path, {
+    ...options,
+    headers,
+  });
 
   const contentType = response.headers.get('content-type') || '';
   const data = contentType.includes('application/json')

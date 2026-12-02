@@ -10,7 +10,7 @@ import {
   Sparkles,
   Utensils,
 } from 'lucide-react';
-import { apiRequest, formatCurrency, resolveAssetUrl } from '../../api/client';
+import { apiRequest, formatCurrency } from '../../api/client';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -231,7 +231,7 @@ export default function FoodMenuPage() {
                 {/* Food Image */}
                 <div className="relative aspect-[4/3] bg-[#F5E9DA] overflow-hidden">
                   <img
-                    src={resolveAssetUrl(food.image || '/uploads/foods/samosa_plate.jpg')}
+                    src={food.image || '/uploads/foods/samosa_plate.jpg'}
                     alt={food.food_name}
                     loading="lazy"
                     className="w-full h-full object-cover"

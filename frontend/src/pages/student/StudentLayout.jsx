@@ -17,11 +17,10 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
-import { apiRequest, formatCurrency, resolveAssetUrl } from '../../api/client';
+import { apiRequest, formatCurrency } from '../../api/client';
 import Modal from '../../components/Modal';
 import RazorpayModal from '../../components/RazorpayModal';
 import BillModal from '../../components/BillModal';
-import InstallAppBanner from '../../components/InstallAppBanner';
 
 export default function StudentLayout() {
   const { user, logout } = useAuth();
@@ -125,8 +124,6 @@ export default function StudentLayout() {
 
   return (
     <div className="min-h-dvh flex flex-col bg-[#FDF7F0]">
-      <InstallAppBanner />
-
       {/* Top Student Navbar */}
       <header className="sticky top-0 z-30 bg-[#FFFBF6]/95 backdrop-blur-md border-b border-[#EEDFCC] safe-top">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -274,7 +271,7 @@ export default function StudentLayout() {
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <img
-                      src={resolveAssetUrl(item.image || '/uploads/foods/samosa_plate.jpg')}
+                      src={item.image || '/uploads/foods/samosa_plate.jpg'}
                       alt={item.food_name}
                       className="w-16 h-14 rounded-xl object-cover border border-[#EEDFCC] shrink-0"
                     />

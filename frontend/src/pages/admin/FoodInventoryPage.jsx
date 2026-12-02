@@ -11,7 +11,7 @@ import {
   EyeOff,
   PackageCheck,
 } from 'lucide-react';
-import { apiRequest, formatCurrency, resolveAssetUrl } from '../../api/client';
+import { apiRequest, formatCurrency } from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 import Modal from '../../components/Modal';
 
@@ -266,7 +266,7 @@ export default function FoodInventoryPage() {
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3 min-w-[210px]">
                           <img
-                            src={resolveAssetUrl(food.image || '/uploads/foods/samosa_plate.jpg')}
+                            src={food.image || '/uploads/foods/samosa_plate.jpg'}
                             alt={food.food_name}
                             className="w-14 h-12 rounded-xl object-cover border border-[#EEDFCC] shrink-0"
                           />
@@ -513,7 +513,7 @@ export default function FoodInventoryPage() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 {imagePreview ? (
                   <img
-                    src={resolveAssetUrl(imagePreview)}
+                    src={imagePreview}
                     alt="Preview"
                     className="w-24 h-20 rounded-xl object-cover border border-[#DFC9B2] shrink-0"
                   />
